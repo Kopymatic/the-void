@@ -15,7 +15,7 @@
 	} = $props();
 
 	const onclick = () => {
-		redirect(302, link);
+		redirect(302, link, { external: true });
 	};
 </script>
 

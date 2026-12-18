@@ -1,9 +1,9 @@
 import { error, fail, redirect, type Actions } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
-import { prisma } from "$lib/server/database";
-import { CreateFormError } from "$lib";
-import { validatePostForm } from "$lib/formValidation";
-import { isAdmin } from "$lib/server/isAdmin";
+import { prisma } from "#lib/server/database.ts";
+import { CreateFormError } from "#lib";
+import { validatePostForm } from "#lib/formValidation.ts";
+import { isAdmin } from "#lib/server/isAdmin.ts";
 
 export const load: PageServerLoad = async ({ params }) => {
 	const category = params.category;

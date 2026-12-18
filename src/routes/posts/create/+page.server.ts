@@ -1,11 +1,11 @@
 import { error, fail, redirect } from "@sveltejs/kit";
 import type { Actions } from "./$types";
-import { prisma } from "$lib/server/database";
+import { prisma } from "#lib/server/database.ts";
 import type { PageServerLoad } from "./$types";
-import { CreateFormError } from "$lib";
-import { defaultCategories } from "$lib/defaultCategories";
-import { validatePostForm } from "$lib/formValidation";
-import { isAdmin } from "$lib/server/isAdmin";
+import { CreateFormError } from "#lib";
+import { defaultCategories } from "#lib/defaultCategories.ts";
+import { validatePostForm } from "#lib/formValidation.ts";
+import { isAdmin } from "#lib/server/isAdmin.ts";
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const session = await locals.auth();

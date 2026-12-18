@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Article from "$lib/components/Article.svelte";
-	import StoryBox from "$lib/components/StoryBox.svelte";
+	import Article from "#lib/components/Article.svelte";
+	import StoryBox from "#lib/components/StoryBox.svelte";
 	import { page } from "$app/state";
-	import type { SessionUser } from "$lib/server/types";
+	import type { SessionUser } from "#lib/server/types.ts";
 	const user: SessionUser | undefined = $state(page.data.user);
 	const isAdmin = user?.isAdmin;
 </script>

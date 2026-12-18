@@ -1,9 +1,9 @@
 import { error, fail, redirect } from "@sveltejs/kit";
 import type { Actions } from "./$types";
-import { prisma } from "$lib/server/database";
-import { ShortcutFormError } from "$lib";
-import { isAdmin } from "$lib/server/isAdmin";
-import { validateShortcutForm } from "$lib/formValidation";
+import { prisma } from "#lib/server/database.ts";
+import { ShortcutFormError } from "#lib";
+import { isAdmin } from "#lib/server/isAdmin.ts";
+import { validateShortcutForm } from "#lib/formValidation.ts";
 
 export const actions = {
 	post: async ({ request, locals }) => {

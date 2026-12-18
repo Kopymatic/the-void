@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { enhance } from "$app/forms";
-	import { CreateFormError } from "$lib";
+	import { CreateFormError } from "#lib";
 	import type { ActionData } from "../../../routes/posts/[category]/[url]/$types";
 	import BaseModal from "./BaseModal.svelte";
-	import { defaultCategories } from "$lib/defaultCategories";
-	import { validatePostFormEnhanced } from "$lib/formValidation";
+	import { defaultCategories } from "#lib/defaultCategories.ts";
+	import { validatePostFormEnhanced } from "#lib/formValidation.ts";
 	import type { Post } from "@prisma/client";
 	import { invalidateAll } from "$app/navigation";
 	import { onMount } from "svelte";

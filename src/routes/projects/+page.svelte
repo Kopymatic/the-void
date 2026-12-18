@@ -1,6 +1,6 @@
 <script>
-	import Article from "$lib/components/Article.svelte";
-	import StoryBox from "$lib/components/StoryBox.svelte";
+	import Article from "#lib/components/Article.svelte";
+	import StoryBox from "#lib/components/StoryBox.svelte";
 </script>
 
 <div class="flex h-full flex-col pt-3">

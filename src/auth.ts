@@ -3,6 +3,7 @@ import Discord from "@auth/sveltekit/providers/discord";
 
 export const { handle, signIn, signOut } = SvelteKitAuth({
 	trustHost: true,
+	basePath: "/auth",
 	providers: [
 		Discord({
 			issuer: "https://discord.com",

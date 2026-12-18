@@ -9,7 +9,7 @@
 	import UpIcon from "../icons/UpIcon.svelte";
 	import DownIcon from "../icons/DownIcon.svelte";
 	import type { Snippet } from "svelte";
-	import type { ButtonIcons } from "$lib";
+	import type { ButtonIcons } from "#lib";
 	import ExternalLinkIcon from "../icons/ExternalLinkIcon.svelte";
 
 	const {

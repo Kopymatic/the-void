@@ -1,4 +1,4 @@
-import { isAdmin } from "$lib/server/isAdmin";
+import { isAdmin } from "#lib/server/isAdmin.ts";
 import type { LayoutServerLoad } from "./$types";
 import packagejson from "../../package.json";
 

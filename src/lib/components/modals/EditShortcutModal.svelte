@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { enhance } from "$app/forms";
-	import { ShortcutFormError } from "$lib";
+	import { ShortcutFormError } from "#lib";
 	import BaseModal from "./BaseModal.svelte";
-	import { validateShortcutFormEnhanced } from "$lib/formValidation";
+	import { validateShortcutFormEnhanced } from "#lib/formValidation.ts";
 	import type { Shortcut } from "@prisma/client";
 	import { invalidateAll } from "$app/navigation";
 	import PrimaryButton from "../buttons/PrimaryButton.svelte";

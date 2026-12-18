@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { joinWithGrammar } from "$lib";
-	import ContentBox from "$lib/components/ContentBox.svelte";
+	import { joinWithGrammar } from "#lib";
+	import ContentBox from "#lib/components/ContentBox.svelte";
 
 	let facePassed = $state(0);
 	let faceTotal = $state(undefined);

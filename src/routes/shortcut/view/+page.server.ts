@@ -1,7 +1,7 @@
 import { error } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
-import { prisma } from "$lib/server/database";
-import { isAdmin } from "$lib/server/isAdmin";
+import { prisma } from "#lib/server/database.ts";
+import { isAdmin } from "#lib/server/isAdmin.ts";
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const session = await locals.auth();

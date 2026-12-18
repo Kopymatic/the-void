@@ -1,13 +1,12 @@
-import { applyAction } from "$app/forms";
+import { applyAction, type ActionResult } from "$app/forms";
 import {
 	categoryRegex,
 	CreateFormError,
 	httpRegex,
 	ShortcutFormError,
 	internalUrlRegex
-} from "$lib";
+} from "#lib";
 import { goto } from "$app/navigation";
-import type { ActionResult } from "@sveltejs/kit";
 
 export const validatePostForm = (formData: FormData) => {
 	const url = formData.get("url")?.toString();

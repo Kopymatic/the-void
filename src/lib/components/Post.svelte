@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 	import type { Post } from "@prisma/client";
 	import SvelteMarkdown from "@humanspeak/svelte-markdown";
 	import Article from "./Article.svelte";
-	import type { SessionUser } from "$lib/server/types";
+	import type { SessionUser } from "#lib/server/types.ts";
 	import DeletePostModal from "./modals/DeletePostModal.svelte";
 	import EditPostModal from "./modals/EditPostModal.svelte";
 	import EditIcon from "./icons/EditIcon.svelte";
 	import TrashIcon from "./icons/TrashIcon.svelte";
 	import IconButton from "./buttons/IconButton.svelte";
 
-	const user: SessionUser | undefined = $state($page.data.user);
+	const user: SessionUser | undefined = $state(page.data.user);
 
 	const { post, editable = true }: { post: Post; editable?: boolean } = $props();
 
@@ -20,7 +20,7 @@
 	const updatedAtIsDifferent = post.updatedAt.getTime() != post.createdAt.getTime();
 
 	const openShareMenu = () => {
-		navigator.share({ url: $page.url.pathname });
+		navigator.share({ url: page.url.pathname });
 	};
 </script>
 
@@ -84,9 +84,9 @@
 		{/if}
 	</p>
 	<hr class="my-2" />
-	<SvelteMarkdown source={post.body}></SvelteMarkdown>
+	<SvelteMarkdown source={post.body} />
 	<hr class="my-2" />
 </Article>
 
-<DeletePostModal bind:showModal={showDeleteModal}></DeletePostModal>
-<EditPostModal currentPost={post} bind:showModal={showEditModal}></EditPostModal>
+<DeletePostModal bind:showModal={showDeleteModal} />
+<EditPostModal currentPost={post} bind:showModal={showEditModal} />

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import IconButton from "$lib/components/buttons/IconButton.svelte";
-	import ShortcutBox from "$lib/components/ShortcutBox.svelte";
+	import IconButton from "#lib/components/buttons/IconButton.svelte";
+	import ShortcutBox from "#lib/components/ShortcutBox.svelte";
 	import type { PageData } from "./$types";
 
 	const { data }: { data: PageData } = $props();
@@ -34,7 +34,7 @@
 			{#each manualShortcuts as shortcut (shortcut.shortcut)}
 				<ShortcutBox {shortcut} />
 			{:else}
-				<span class="text-center text-secondary-text">nothing seems to be here...</span>
+				<span class="text-secondary-text text-center">nothing seems to be here...</span>
 			{/each}
 		</div>
 	</div>
@@ -52,7 +52,7 @@
 			{#each autoShortcuts as shortcut (shortcut.shortcut)}
 				<ShortcutBox {shortcut} />
 			{:else}
-				<span class="text-center text-secondary-text">nothing seems to be here...</span>
+				<span class="text-secondary-text text-center">nothing seems to be here...</span>
 			{/each}
 		</div>
 	</div>
