@@ -4,6 +4,7 @@ import type { PageServerLoad } from "./$types";
 import { isAdmin } from "#lib/server/isAdmin.ts";
 import { ShortcutFormError } from "#lib";
 import { validateShortcutForm } from "#lib/formValidation.ts";
+import { getDiscordSession } from "#lib/server/getDiscordSession.ts";
 
 export const load: PageServerLoad = async ({ params }) => {
 	const query = params.shortcut.toLowerCase();
@@ -21,11 +22,9 @@ export const load: PageServerLoad = async ({ params }) => {
 };
 
 export const actions = {
-	delete: async ({ locals, params }) => {
-		const session = await locals.auth();
-		if (!session || !isAdmin(session.user?.id)) {
-			error(401);
-		}
+	delete: async ({ params, request }) => {
+		const { user, session } = await getDiscordSession(request);
+		if (!session || !user?.isAdmin) error(401);
 
 		const shortcut = params.shortcut;
 		console.log("Delete shortcut request received for " + shortcut);
@@ -46,11 +45,9 @@ export const actions = {
 				redirect(302, "/shortcut/view");
 			});
 	},
-	edit: async ({ request, params, locals }) => {
-		const session = await locals.auth();
-		if (!session || !isAdmin(session.user?.id)) {
-			error(401);
-		}
+	edit: async ({ request, params }) => {
+		const { user, session } = await getDiscordSession(request);
+		if (!session || !user?.isAdmin) error(401);
 
 		const shortcut = params.shortcut;
 		console.log("Edit shortcut request received for " + shortcut);

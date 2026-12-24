@@ -14,7 +14,7 @@
 </script>
 
 <footer class="mx-auto w-full justify-items-center text-center">
-	{#if session && user}
+	{#if user}
 		you're signed in as {user?.name} - <a href="/login">log out</a> <br />
 		{#if user?.isAdmin}
 			<a href="/posts/create">create a post</a> - <a href="/posts/all">list all posts</a>

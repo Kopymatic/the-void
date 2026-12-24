@@ -1,7 +1,5 @@
-import type { User } from "@auth/sveltekit";
+import type { User } from "better-auth";
 
-// to be honest i wrote this code for a different project
-// ... about 6 months ago... lets hope it works
 type Overwrite<T, U> = Omit<T, keyof U> & U;
 
 export type DiscordUser = Omit<

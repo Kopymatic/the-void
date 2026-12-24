@@ -1,12 +1,11 @@
 <script lang="ts">
-	import { SignIn, SignOut } from "@auth/sveltekit/components";
-
+	import { signIn, signOut } from "#lib/signIn.ts";
 	import type { PageData } from "./$types";
 	const { data }: { data: PageData } = $props();
 </script>
 
 {#if data.session}
-	<SignOut></SignOut>
+	<button aria-label="sign in" onclick={signOut}> log out </button>
 {:else}
-	<SignIn provider="discord" signInPage="signin" />
+	<button aria-label="sign in" onclick={signIn}> log in </button>
 {/if}

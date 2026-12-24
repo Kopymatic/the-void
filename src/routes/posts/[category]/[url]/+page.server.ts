@@ -4,6 +4,7 @@ import { prisma } from "#lib/server/database.ts";
 import { CreateFormError } from "#lib";
 import { validatePostForm } from "#lib/formValidation.ts";
 import { isAdmin } from "#lib/server/isAdmin.ts";
+import { getDiscordSession } from "#lib/server/getDiscordSession.ts";
 
 export const load: PageServerLoad = async ({ params }) => {
 	const category = params.category;
@@ -19,11 +20,9 @@ export const load: PageServerLoad = async ({ params }) => {
 };
 
 export const actions = {
-	delete: async ({ locals, params }) => {
-		const session = await locals.auth();
-		if (!session || !isAdmin(session.user?.id)) {
-			error(401);
-		}
+	delete: async ({ params, request }) => {
+		const { user, session } = await getDiscordSession(request);
+		if (!session || !user?.isAdmin) error(401);
 
 		console.log("recieved delete request");
 
@@ -46,11 +45,9 @@ export const actions = {
 				redirect(302, "/posts");
 			});
 	},
-	edit: async ({ request, params, locals }) => {
-		const session = await locals.auth();
-		if (!session || !isAdmin(session.user?.id)) {
-			error(401);
-		}
+	edit: async ({ request, params }) => {
+		const { user, session } = await getDiscordSession(request);
+		if (!session || !user?.isAdmin) error(401);
 
 		console.log("recieved edit request");
 		const formData = await request.formData();

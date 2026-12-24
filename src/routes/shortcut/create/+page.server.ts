@@ -4,13 +4,12 @@ import { prisma } from "#lib/server/database.ts";
 import { ShortcutFormError } from "#lib";
 import { isAdmin } from "#lib/server/isAdmin.ts";
 import { validateShortcutForm } from "#lib/formValidation.ts";
+import { getDiscordSession } from "#lib/server/getDiscordSession.ts";
 
 export const actions = {
-	post: async ({ request, locals }) => {
-		const session = await locals.auth();
-		if (!session || !isAdmin(session.user?.id)) {
-			error(401);
-		}
+	post: async ({ request }) => {
+		const { user, session } = await getDiscordSession(request);
+		if (!session || !user?.isAdmin) error(401);
 
 		console.log("recieved post request at /shortcut/create");
 		const formData = await request.formData();

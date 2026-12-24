@@ -1,19 +1,17 @@
-import { isAdmin } from "#lib/server/isAdmin.ts";
 import type { LayoutServerLoad } from "./$types";
 import packagejson from "../../package.json";
+import { getDiscordSession } from "#lib/server/getDiscordSession.ts";
 
 export const load: LayoutServerLoad = async (event) => {
-	const session = await event.locals.auth();
-	const userIsAdmin = isAdmin(session?.user?.id);
-	const user = { ...session?.user, isAdmin: userIsAdmin };
-
 	const packageVersion = packagejson.version;
 	const commit = process.env.GIT_COMMIT ? process.env.GIT_COMMIT : undefined;
 	const versions = { git: commit, package: packageVersion };
 
+	const { user, session } = await getDiscordSession(event.request);
+
 	return {
-		user,
-		session,
+		user: user,
+		session: session,
 		versions
 	};
 };

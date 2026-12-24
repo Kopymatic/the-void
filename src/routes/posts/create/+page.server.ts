@@ -6,10 +6,12 @@ import { CreateFormError } from "#lib";
 import { defaultCategories } from "#lib/defaultCategories.ts";
 import { validatePostForm } from "#lib/formValidation.ts";
 import { isAdmin } from "#lib/server/isAdmin.ts";
+import { getDiscordSession } from "#lib/server/getDiscordSession.ts";
 
-export const load: PageServerLoad = async ({ locals }) => {
-	const session = await locals.auth();
-	if (session && isAdmin(session.user?.id)) {
+export const load: PageServerLoad = async ({ request }) => {
+	const { user, session } = await getDiscordSession(request);
+
+	if (session && user?.isAdmin) {
 		return {
 			defaultCategories
 		};
@@ -18,11 +20,10 @@ export const load: PageServerLoad = async ({ locals }) => {
 };
 
 export const actions = {
-	post: async ({ request, locals }) => {
-		const session = await locals.auth();
-		if (!session || !isAdmin(session.user?.id)) {
-			error(401);
-		}
+	post: async ({ request }) => {
+		const { user, session } = await getDiscordSession(request);
+		if (!session || !user?.isAdmin) error(401);
+
 		console.log("recieved post request at /posts/create");
 		const formData = await request.formData();
 
