@@ -7,8 +7,8 @@ export const auth = betterAuth({
 	secret: import.meta.env.BETTER_AUTH_SECRET,
 	socialProviders: {
 		discord: {
-			clientId: process.env.DISCORD_CLIENT_ID as string,
-			clientSecret: process.env.DISCORD_CLIENT_SECRET as string
+			clientId: import.meta.env.DISCORD_CLIENT_ID as string,
+			clientSecret: import.meta.env.DISCORD_CLIENT_SECRET as string
 		}
 	},
 	database: prismaAdapter(prisma, {
