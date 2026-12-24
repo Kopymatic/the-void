@@ -4,7 +4,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "./startup-dev.sh",
-		"build": "vite build",
+		"build": "BETTER_AUTH_SECRET=DUMMY_SECRET_eeb11971f68cc424d33e39834eb6bbcaefa4ee6a3f26420437ea07b73 vite build",
 		"preview": "vite preview",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
