@@ -15,7 +15,7 @@ export const load: PageServerLoad = async ({ params }) => {
 	});
 
 	if (shortcutEntry) {
-		redirect(302, shortcutEntry?.redirectUrl);
+		redirect(302, shortcutEntry?.redirectUrl, { external: true });
 	}
 
 	error(404, "Not found");

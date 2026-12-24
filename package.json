@@ -1,10 +1,10 @@
 {
 	"name": "the-void",
-	"version": "0.14.2",
+	"version": "0.14.3",
 	"type": "module",
 	"scripts": {
 		"dev": "./startup-dev.sh",
-		"build": "BETTER_AUTH_SECRET=DUMMY_SECRET_eeb11971f68cc424d33e39834eb6bbcaefa4ee6a3f26420437ea07b73 vite build",
+		"build": "vite build",
 		"preview": "vite preview",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
