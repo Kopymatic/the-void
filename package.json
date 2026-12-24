@@ -1,10 +1,10 @@
 {
 	"name": "the-void",
-	"version": "0.14.0",
+	"version": "0.14.1",
 	"type": "module",
 	"scripts": {
 		"dev": "./startup-dev.sh",
-		"build": "vite build",
+		"build": "BETTER_AUTH_SECRET=DUMMY_SECRET_eeb11971f68cc424d33e39834eb6bbcaefa4ee6a3f26420437ea07b73 vite build",
 		"preview": "vite preview",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
@@ -29,6 +29,7 @@
 		"@types/node": "^26.4.1",
 		"@vite-pwa/sveltekit": "^2.0.6",
 		"globals": "^17.12.0",
+		"magicast": "^0.5.5",
 		"prettier": "3.9.6",
 		"prettier-plugin-svelte": "^4.1.1",
 		"prettier-plugin-tailwindcss": "^0.8.1",

@@ -3,7 +3,8 @@ import { betterAuth } from "better-auth";
 import { prisma } from "./server/database";
 
 export const auth = betterAuth({
-	baseURL: process.env.BETTER_AUTH_URL,
+	baseURL: import.meta.env.BETTER_AUTH_URL,
+	secret: import.meta.env.BETTER_AUTH_SECRET,
 	socialProviders: {
 		discord: {
 			clientId: process.env.DISCORD_CLIENT_ID as string,

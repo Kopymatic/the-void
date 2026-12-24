@@ -23,6 +23,7 @@ export default defineConfig({
 				registerType: "autoUpdate",
 				devOptions: { enabled: true },
 				includeAssets: ["favicon.ico", "apple-touch-icon-180x180.png", "maskable-icon-512x512.png"],
+				workbox: { globStrict: false },
 				manifest: {
 					name: "Kopymatic",
 					short_name: "kopymatic",
