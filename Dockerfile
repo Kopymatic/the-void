@@ -31,6 +31,8 @@ COPY --from=build --chown=nodejs:nodejs /app/node_modules ./node_modules
 COPY --from=build --chown=nodejs:nodejs /app/package.json ./package.json
 COPY --from=build --chown=nodejs:nodejs /app/prisma ./prisma
 COPY --from=build --chown=nodejs:nodejs /app/startup.sh ./startup.sh
+COPY --from=build --chown=nodejs:nodejs /app/.env ./.env
+
 
 # Copy static files and config
 COPY --chown=nodejs:nodejs ./static ./static
