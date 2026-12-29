@@ -3,7 +3,6 @@ import type { PageServerLoad } from "./$types";
 import { prisma } from "#lib/server/database.ts";
 import { CreateFormError } from "#lib";
 import { validatePostForm } from "#lib/formValidation.ts";
-import { isAdmin } from "#lib/server/isAdmin.ts";
 import { getDiscordSession } from "#lib/server/getDiscordSession.ts";
 
 export const load: PageServerLoad = async ({ params }) => {

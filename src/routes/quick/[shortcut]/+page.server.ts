@@ -1,7 +1,6 @@
 import { prisma } from "#lib/server/database.ts";
 import { error, fail, redirect, type Actions } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
-import { isAdmin } from "#lib/server/isAdmin.ts";
 import { ShortcutFormError } from "#lib";
 import { validateShortcutForm } from "#lib/formValidation.ts";
 import { getDiscordSession } from "#lib/server/getDiscordSession.ts";

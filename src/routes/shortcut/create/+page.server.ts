@@ -2,7 +2,6 @@ import { error, fail, redirect } from "@sveltejs/kit";
 import type { Actions } from "./$types";
 import { prisma } from "#lib/server/database.ts";
 import { ShortcutFormError } from "#lib";
-import { isAdmin } from "#lib/server/isAdmin.ts";
 import { validateShortcutForm } from "#lib/formValidation.ts";
 import { getDiscordSession } from "#lib/server/getDiscordSession.ts";
 

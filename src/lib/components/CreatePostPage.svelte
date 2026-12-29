@@ -4,7 +4,7 @@
 	import type { ActionData } from "../../routes/posts/[category]/[url]/$types";
 	import { defaultCategories } from "#lib/defaultCategories.ts";
 	import { validatePostFormEnhanced } from "#lib/formValidation.ts";
-	import { invalidateAll } from "$app/navigation";
+	import { refreshAll } from "$app/navigation";
 	import { onMount } from "svelte";
 	import IconButton from "#lib/components/buttons/IconButton.svelte";
 
@@ -16,12 +16,12 @@
 	let url = $state("");
 	const completeUrl = $derived(finalCategory + "/" + url);
 
-	let error: CreateFormError | undefined = $state(form?.error);
-	const success = $state(form?.message);
+	let error: CreateFormError | undefined = $derived(form?.error);
+	const success = $derived(form?.message);
 
 	onMount(() => {
 		const interval = setInterval(() => {
-			if (success) invalidateAll();
+			if (success) refreshAll();
 		}, 1000);
 
 		return () => {

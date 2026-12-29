@@ -17,11 +17,6 @@
 	let showEditModal = $state(false);
 	let showCopiedTooltip = $state(false);
 
-	// const copyToClipboard = () => {
-	// 	navigator.clipboard.writeText(`https://kopy.fyi/${name}`);
-	// 	showCopiedTooltip = true;
-	// 	setTimeout(() => (showCopiedTooltip = false), 1000);
-	// };
 	const openShareMenu = () => {
 		navigator.share({ url: `https://kopy.fyi/${name}` });
 	};

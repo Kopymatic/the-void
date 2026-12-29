@@ -1,6 +1,6 @@
-import { auth } from "#lib/auth.js"; // SvelteKit 2: "$lib/auth"
+import { auth } from "#lib/auth.js";
 import { svelteKitHandler } from "better-auth/svelte-kit";
-import { building } from "$app/env"; // SvelteKit 2: "$app/environment"
+import { building } from "$app/env";
 import type { HandleServerError } from "@sveltejs/kit/hooks";
 
 export async function handle({ event, resolve }) {

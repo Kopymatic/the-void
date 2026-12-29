@@ -5,9 +5,9 @@
 
 	const { post }: { post: Post } = $props();
 
-	const { category, url, description } = post;
+	const { category, url, description } = $derived(post);
 
-	const fullUrl = category && url ? `/posts/${category}/${url}` : undefined;
+	const fullUrl = $derived(category && url ? `/posts/${category}/${url}` : undefined);
 </script>
 
 <ContentBox prose small class="w-full">

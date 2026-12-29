@@ -4,7 +4,7 @@
 	import BaseModal from "./BaseModal.svelte";
 	import { validateShortcutFormEnhanced } from "#lib/formValidation.ts";
 	import type { Shortcut } from "@prisma/client";
-	import { invalidateAll } from "$app/navigation";
+	import { refreshAll } from "$app/navigation";
 	import PrimaryButton from "../buttons/PrimaryButton.svelte";
 	import SecondaryButton from "../buttons/SecondaryButton.svelte";
 
@@ -14,9 +14,9 @@
 		currentName
 	}: { showModal: boolean; shortcut: Shortcut; currentName: string } = $props();
 
-	let shortcutName = $state(shortcut.shortcut);
-	let destination = $state(shortcut.redirectUrl);
-	let aliases = $state(shortcut.aliases);
+	let shortcutName = $derived(shortcut.shortcut);
+	let destination = $derived(shortcut.redirectUrl);
+	let aliases = $derived(shortcut.aliases);
 
 	const completeUrl = $derived("kopymatic.com/quick/" + shortcutName);
 	const completeFyiUrl = $derived("kopy.fyi/" + shortcutName);
@@ -30,7 +30,7 @@
 		return addedAliases;
 	};
 
-	let aliasesInput: string = $state(aliases.join(","));
+	let aliasesInput: string = $derived(aliases.join(","));
 	let allAliases: string[] = $derived([
 		...aliasesInput.split(",").flatMap((alias) => (alias ? [alias.trim().toLowerCase()] : [])), //mess is to remove the one array if the list is empty
 		...shortcutCheck(shortcutName).flat()
@@ -56,7 +56,7 @@
 				//This is jank, but it makes the page update after the form is done. Ill take it
 				setTimeout(() => {
 					copyToClipboard();
-					invalidateAll();
+					refreshAll();
 				}, 1000);
 				return validation.submit;
 			}

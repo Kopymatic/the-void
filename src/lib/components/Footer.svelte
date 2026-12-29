@@ -2,7 +2,6 @@
 	import { page } from "$app/state";
 	import type { SessionUser } from "#lib/server/types.ts";
 	import CreateShortcutModal from "./modals/CreateShortcutModal.svelte";
-	const session = page.data.session;
 	const user: SessionUser | undefined = $state(page.data.user);
 	const versions: {
 		git: string;

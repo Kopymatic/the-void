@@ -3,7 +3,7 @@
 	import { httpRegex, ShortcutFormError, simpleHash } from "#lib";
 	import BaseModal from "./BaseModal.svelte";
 	import { validateShortcutFormEnhanced } from "#lib/formValidation.ts";
-	import { invalidateAll } from "$app/navigation";
+	import { refreshAll } from "$app/navigation";
 	import { page } from "$app/state";
 	import PrimaryButton from "../buttons/PrimaryButton.svelte";
 	import SecondaryButton from "../buttons/SecondaryButton.svelte";
@@ -58,7 +58,7 @@
 				//This is jank, but it makes the page update after the form is done. Ill take it
 				setTimeout(() => {
 					copyToClipboard();
-					invalidateAll();
+					refreshAll();
 				}, 1000);
 				showModal = false;
 				return validation.submit;

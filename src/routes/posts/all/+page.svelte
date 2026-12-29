@@ -3,7 +3,7 @@
 	import PostList from "#lib/components/PostList.svelte";
 
 	const { data }: { data: PageData } = $props();
-	const posts = data.posts;
+	const posts = $derived(data.posts);
 </script>
 
 <PostList {posts}></PostList>

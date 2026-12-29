@@ -16,8 +16,6 @@
 
 	$effect(() => {
 		dialog?.showModal();
-		// if (showModal) dialog?.showModal();
-		// else dialog?.close();
 	});
 </script>
 

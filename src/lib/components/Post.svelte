@@ -17,7 +17,7 @@
 	let showDeleteModal = $state(false);
 	let showEditModal = $state(false);
 
-	const updatedAtIsDifferent = post.updatedAt.getTime() != post.createdAt.getTime();
+	const updatedAtIsDifferent = $derived(post.updatedAt.getTime() != post.createdAt.getTime());
 
 	const openShareMenu = () => {
 		navigator.share({ url: page.url.pathname });

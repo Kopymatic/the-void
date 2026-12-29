@@ -6,7 +6,7 @@
 	import { defaultCategories } from "#lib/defaultCategories.ts";
 	import { validatePostFormEnhanced } from "#lib/formValidation.ts";
 	import type { Post } from "@prisma/client";
-	import { invalidateAll } from "$app/navigation";
+	import { invalidateAll, refreshAll } from "$app/navigation";
 	import { onMount } from "svelte";
 	import PrimaryButton from "../buttons/PrimaryButton.svelte";
 	import SecondaryButton from "../buttons/SecondaryButton.svelte";
@@ -17,24 +17,26 @@
 		form
 	}: { showModal: boolean; form?: ActionData; currentPost: Post } = $props();
 
-	let { body, category, url, description, unlisted } = $state(currentPost);
+	let { body, category, url, description, unlisted } = $derived(currentPost);
 	let selectedCategory = $state(defaultCategories[0]);
 	let customCategory: string | undefined = $state();
 	const finalCategory = $derived(customCategory || selectedCategory);
 
-	if (defaultCategories.includes(category)) selectedCategory = category;
-	else {
-		selectedCategory = "custom";
-		customCategory = category;
-	}
+	$effect(() => {
+		if (defaultCategories.includes(category)) selectedCategory = category;
+		else {
+			selectedCategory = "custom";
+			customCategory = category;
+		}
+	});
 
 	const completeUrl = $derived(finalCategory + "/" + url);
-	let error: CreateFormError | undefined = $state(form?.error);
-	const success = $state(form?.message);
+	let error: CreateFormError | undefined = $derived(form?.error);
+	const success = $derived(form?.message);
 
 	onMount(() => {
 		const interval = setInterval(() => {
-			if (success) invalidateAll();
+			if (success) refreshAll();
 		}, 1000);
 
 		return () => {
