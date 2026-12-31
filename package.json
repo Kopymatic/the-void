@@ -9,7 +9,8 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"format": "prettier --write .",
-		"lint": "prettier --check . && eslint ."
+		"lint": "prettier --check . && eslint .",
+		"strip-exif": "exiftool -r -ext jpg -ext png -all= -overwrite_original ./static/"
 	},
 	"dependencies": {
 		"@better-auth/prisma-adapter": "^1.7.32",
