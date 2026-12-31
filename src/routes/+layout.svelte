@@ -16,7 +16,7 @@
 	<meta name="description" content="Silly little things from my silly little brain" />
 </svelte:head>
 
-<div class="mx-auto box-border flex h-screen w-[97vw] max-w-6xl flex-col">
+<div class="mx-auto box-border flex h-screen w-[97vw] max-w-5xl flex-col">
 	<Header></Header>
 	<div class="grow">
 		{@render children()}

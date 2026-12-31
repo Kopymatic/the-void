@@ -1,23 +1,50 @@
-<header class="mx-auto pt-2 text-center">
+<header class="split stick mx-auto pt-2 text-center">
 	<div>
-		<a class="logo glow-text mx-auto text-4xl no-underline" href="/">Kopymatic</a>
+		<a class="logo glow-text text-4xl" href="/">Kopymatic</a>
 	</div>
-	<div class="flex justify-between pt-3">
-		<a href="/projects">projects</a>
-		<a href="/">home</a>
-		<a href="/posts">blog</a>
+	<div class="links">
+		<a class="glow-text" href="/">home</a>
+		<a class="glow-text" href="/projects">projects</a>
+		<a class="glow-text" href="/posts">blog</a>
+		<a class="glow-text" href="/about">about</a>
 	</div>
 </header>
 
 <style>
+	.stick {
+		z-index: 100;
+		position: sticky;
+		top: 0;
+		padding-bottom: 1rem;
+		background: linear-gradient(180deg, black 60%, transparent);
+	}
+	.split {
+		@media (width >= 48rem /*768px*/) {
+			justify-content: space-between;
+			text-decoration-line: none;
+			display: flex;
+			flex-direction: row;
+		}
+		width: 100%;
+	}
+	.links {
+		font-size: 1.1rem;
+		align-self: center;
+		color: transparent;
+		display: flex;
+		gap: 1rem;
+		justify-content: center;
+		margin: 0 auto;
+		width: 100%;
+		@media (width >= 48rem /*768px*/) {
+			justify-content: right;
+		}
+	}
 	.logo {
 		font-family: var(--font-rock-salt), cursive;
-		background: linear-gradient(15deg, var(--color-kopymatic) 30%, var(--color-accent));
-		background-clip: text;
-		color: transparent;
 	}
 	.glow-text {
-		--grad: linear-gradient(var(--angle), var(--color-kopymatic) 30%, var(--color-accent));
+		--grad: linear-gradient(var(--angle), var(--color-kopymatic) 15%, var(--color-accent));
 
 		background-image: var(--grad);
 		color: transparent;
@@ -55,7 +82,7 @@
 
 	@property --angle {
 		syntax: "<angle>";
-		initial-value: 0deg;
+		initial-value: 5deg;
 		inherits: false;
 	}
 </style>
